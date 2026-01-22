@@ -1,0 +1,27 @@
+
+body.light { background-color: #ffffff; color: #333; }
+body.dark { background-color: #1a1a1a; color: #ffffff; }
+
+.container { max-width: 600px; margin: auto; }
+.nav { margin-bottom: 20px; padding: 10px; border-bottom: 1px solid #ccc; }
+
+.post { 
+    border: 1px solid #333; 
+    padding: 15px; 
+    margin-bottom: 15px; 
+    border-radius: 8px; 
+    background: rgba(150, 150, 150, 0.1);
+}
+
+.like-btn { 
+    text-decoration: none; 
+    color: #ff4757; 
+    border: 1px solid #ff4757; 
+    padding: 5px 10px; 
+    border-radius: 5px;
+}
+
+.like-btn.active { background: #ff4757; color: white; }
+
+textarea { width: 100%; height: 80px; margin-bottom: 10px; }
+button { cursor: pointer; padding: 8px 15px; }

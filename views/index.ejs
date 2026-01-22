@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Forum Projekt</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="<%= theme %>">
+    <div class="container">
+        <div class="nav">
+            <a href="/set-theme/light">Jasny</a> | 
+            <a href="/set-theme/dark">Ciemny</a>
+            
+            <span style="margin-left: 20px;">
+                <% if (user) { %>
+                    Zalogowany jako: <b><%= user %></b> | <a href="/logout">Wyloguj</a>
+                <% } else { %>
+                    <form action="/login" method="POST" style="display: inline;">
+                        <input type="text" name="username" placeholder="Twój nick" required>
+                        <button type="submit">Zaloguj</button>
+                    </form>
+                <% } %>
+            </span>
+        </div>
+
+        <% if (user) { %>
+            <form action="/add-post" method="POST">
+                <textarea name="content" placeholder="Napisz coś na forum..." required></textarea><br>
+                <button type="submit">Dodaj wpis</button>
+            </form>
+        <% } %>
+
+        <hr>
+
+        <h2>Najnowsze posty</h2>
+        <% posts.forEach(post => { %>
+            <div class="post">
+                <strong>@<%= post.author %></strong>
+                <p><%= post.content %></p>
+                
+                <% let isLiked = user && post.likes.includes(user); %>
+                <a href="/like/<%= post.id %>" class="like-btn <%= isLiked ? 'active' : '' %>">
+                    <%= isLiked ? 'Polubione' : 'Polub' %> [<%= post.likes.length %>]
+                </a>
+            </div>
+        <% }) %>
+    </div>
+</body>
+</html>
